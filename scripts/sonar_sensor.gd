@@ -15,8 +15,4 @@ func _process(_delta):
 func _physics_process(_delta):
 	force_raycast_update()
 	if is_colliding():
-		var coll_pos = get_collision_point() - get_global_position()
-		var coll_color = Color.AZURE
-		if get_collider().has_node("team"):
-			coll_color = get_collider().modulate
-		$"../GUI/sonar_display".add_display_object(coll_pos, coll_color)
+		$"../sonar_handler".handle_sonar_collision(get_collider())
